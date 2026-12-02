@@ -6,8 +6,9 @@ on:
     branches:
       - main
     paths:
-      - 'templates/**/*.bicep'
-      - 'examples/slz/templates/**/*.bicep'
+      - 'templates/**'
+      - 'examples/slz/templates/**'
+      - '.github/workflows/bicep-validate.yml'
   workflow_dispatch:
 
 permissions:
@@ -53,3 +54,12 @@ jobs:
           if ($output.length -gt 0) {
             throw $output
           }
+
+      - name: Check ALZ Library Placeholder Values
+        shell: pwsh
+        run: ./templates/core/governance/tooling/Test-AlzLibraryPlaceholderOverrides.ps1
+
+      - name: Check ALZ Library Placeholder Values (SLZ Example)
+        shell: pwsh
+        # landingzones-confidential_corp does not set the Deploy-Private-DNS-Zones zone IDs yet.
+        run: ./examples/slz/templates/core/governance/tooling/Test-AlzLibraryPlaceholderOverrides.ps1 -ExcludeModule 'landingzones/landingzones-confidential_corp'
