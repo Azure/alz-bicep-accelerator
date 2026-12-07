@@ -276,6 +276,7 @@ var alzPolicyAssignmentRoleDefinitions = {
   'Deploy-SvcHealth-BuiltIn': [builtInRoleDefinitionIds.monitoringPolicyContributor]
 }
 var managementGroupFinalName = intRootConfig.?managementGroupName ?? 'alz'
+var libraryRootManagementGroupName = intRootConfig.?managementGroupLibraryRootName ?? 'alz'
 
 var alzPolicyAssignmentsWithOverrides = [
   for policyAssignment in alzPolicyAssignmentsJson: union(
@@ -317,7 +318,7 @@ var alzPolicyAssignmentsWithOverrides = [
             {
               policyDefinitionId: replace(
                 policyAssignment.properties.policyDefinitionId,
-                '/providers/Microsoft.Management/managementGroups/alz/',
+                '/providers/Microsoft.Management/managementGroups/${libraryRootManagementGroupName}/',
                 '/providers/Microsoft.Management/managementGroups/${managementGroupFinalName}/'
               )
             }
@@ -339,7 +340,7 @@ var alzPolicyAssignmentsWithOverrides = [
             {
               policyDefinitionId: replace(
                 policyAssignment.properties.policyDefinitionId,
-                '/providers/Microsoft.Management/managementGroups/alz/',
+                '/providers/Microsoft.Management/managementGroups/${libraryRootManagementGroupName}/',
                 '/providers/Microsoft.Management/managementGroups/${managementGroupFinalName}/'
               )
             }

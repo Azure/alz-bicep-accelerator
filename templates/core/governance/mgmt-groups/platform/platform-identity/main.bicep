@@ -47,6 +47,7 @@ var alzPolicyAssignmentRoleDefinitions = {
 
 var managementGroupFinalName = platformIdentityConfig.?managementGroupName ?? 'identity'
 var intRootManagementGroupFinalName = platformIdentityConfig.?managementGroupIntermediateRootName ?? 'alz'
+var libraryRootManagementGroupName = platformIdentityConfig.?managementGroupLibraryRootName ?? 'alz'
 
 var alzPolicyAssignmentsWithOverrides = [
   for policyAssignment in alzPolicyAssignmentsJson: union(
@@ -92,7 +93,7 @@ var alzPolicyAssignmentsWithOverrides = [
                   '/providers/Microsoft.Management/managementGroups/${managementGroupFinalName}/',
                   '/providers/Microsoft.Management/managementGroups/${intRootManagementGroupFinalName}/'
                 ),
-                '/providers/Microsoft.Management/managementGroups/alz/',
+                '/providers/Microsoft.Management/managementGroups/${libraryRootManagementGroupName}/',
                 '/providers/Microsoft.Management/managementGroups/${intRootManagementGroupFinalName}/'
               )
             }
@@ -118,7 +119,7 @@ var alzPolicyAssignmentsWithOverrides = [
                   '/providers/Microsoft.Management/managementGroups/${managementGroupFinalName}/',
                   '/providers/Microsoft.Management/managementGroups/${intRootManagementGroupFinalName}/'
                 ),
-                '/providers/Microsoft.Management/managementGroups/alz/',
+                '/providers/Microsoft.Management/managementGroups/${libraryRootManagementGroupName}/',
                 '/providers/Microsoft.Management/managementGroups/${intRootManagementGroupFinalName}/'
               )
             }

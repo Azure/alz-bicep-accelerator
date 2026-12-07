@@ -8,6 +8,8 @@ on:
     paths:
       - 'templates/**/*.bicep'
       - 'examples/slz/templates/**/*.bicep'
+      - 'tests/Validate-LibraryScope.ps1'
+        - 'tests/library-scope/**/*.bicepparam'
   workflow_dispatch:
 
 permissions:
@@ -53,3 +55,7 @@ jobs:
           if ($output.length -gt 0) {
             throw $output
           }
+
+      - name: Validate Governance Library Scope Wiring
+        shell: pwsh
+        run: ./tests/Validate-LibraryScope.ps1
