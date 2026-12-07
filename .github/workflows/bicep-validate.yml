@@ -9,7 +9,7 @@ on:
       - 'templates/**/*.bicep'
       - 'examples/slz/templates/**/*.bicep'
       - 'tests/Validate-LibraryScope.ps1'
-        - 'tests/library-scope/**/*.bicepparam'
+      - 'tests/library-scope/**/*.bicepparam'
   workflow_dispatch:
 
 permissions:
