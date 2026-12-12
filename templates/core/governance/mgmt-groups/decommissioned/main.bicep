@@ -42,6 +42,7 @@ var alzPolicyAssignmentRoleDefinitions = {
 
 var managementGroupFinalName = decommissionedConfig.?managementGroupName ?? 'decommissioned'
 var intRootManagementGroupFinalName = decommissionedConfig.?managementGroupIntermediateRootName ?? 'alz'
+var libraryRootManagementGroupName = decommissionedConfig.?managementGroupLibraryRootName ?? 'alz'
 
 var alzPolicyAssignmentsWithOverrides = [
   for policyAssignment in alzPolicyAssignmentsJson: union(
@@ -86,7 +87,7 @@ var alzPolicyAssignmentsWithOverrides = [
                   '/providers/Microsoft.Management/managementGroups/${managementGroupFinalName}/',
                   '/providers/Microsoft.Management/managementGroups/${intRootManagementGroupFinalName}/'
                 ),
-                '/providers/Microsoft.Management/managementGroups/alz/',
+                '/providers/Microsoft.Management/managementGroups/${libraryRootManagementGroupName}/',
                 '/providers/Microsoft.Management/managementGroups/${intRootManagementGroupFinalName}/'
               )
             }
@@ -111,7 +112,7 @@ var alzPolicyAssignmentsWithOverrides = [
                   '/providers/Microsoft.Management/managementGroups/${managementGroupFinalName}/',
                   '/providers/Microsoft.Management/managementGroups/${intRootManagementGroupFinalName}/'
                 ),
-                '/providers/Microsoft.Management/managementGroups/alz/',
+                '/providers/Microsoft.Management/managementGroups/${libraryRootManagementGroupName}/',
                 '/providers/Microsoft.Management/managementGroups/${intRootManagementGroupFinalName}/'
               )
             }

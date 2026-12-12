@@ -25,6 +25,9 @@ type alzCoreType = {
   @description('The intermediate root management group name of your ALZ hierarchy. This is used for replacing Resource IDs in policy assignments and role assignments etc. If not specified, `alz` will be used.')
   managementGroupIntermediateRootName: string?
 
+  @description('Optional. The root management group name in the generated ALZ Library policy assignment IDs. If not specified, `alz` will be used. This is the source library scope, not the deployment target root name.')
+  managementGroupLibraryRootName: string?
+
   @description('Optional. Additional customer provided RBAC role definitions to be used in tandem with the ALZ RBAC role definitions.')
   customerRbacRoleDefs: array?
 
