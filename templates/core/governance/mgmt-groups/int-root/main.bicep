@@ -174,6 +174,8 @@ var alzPolicyDefsJson = [
   loadJsonContent('../../lib/alz/Deploy-LogicApp-TLS.alz_policy_definition.json')
   loadJsonContent('../../lib/alz/Deploy-MySQL-sslEnforcement.alz_policy_definition.json')
   loadJsonContent('../../lib/alz/Deploy-PostgreSQL-sslEnforcement.alz_policy_definition.json')
+  loadJsonContent('../../lib/alz/Deploy-Private-DNS-CognitiveServices.alz_policy_definition.json')
+  loadJsonContent('../../lib/alz/Deploy-Private-DNS-Generic-MultiZone.alz_policy_definition.json')
   loadJsonContent('../../lib/alz/Deploy-Private-DNS-Generic.alz_policy_definition.json')
   loadJsonContent('../../lib/alz/Deploy-Sql-AuditingSettings.alz_policy_definition.json')
   loadJsonContent('../../lib/alz/Deploy-SQL-minTLS.alz_policy_definition.json')

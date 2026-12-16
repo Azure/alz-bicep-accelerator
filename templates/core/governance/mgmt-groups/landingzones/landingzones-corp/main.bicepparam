@@ -39,6 +39,14 @@ param parPolicyAssignmentParameterOverrides = {
       azureAcrPrivateDnsZoneId: {
         value: '/subscriptions/{{connectivity_subscription_id}}/resourceGroups/{{resource_group_dns_name_prefix||rg-alz-dns}}-${parLocations[0]}/providers/Microsoft.Network/privateDnsZones/privatelink.azurecr.io'
       }
+      // Azure AI Services (Azure AI Foundry) private DNS zone
+      azureAIServicesPrivateDnsZoneId: {
+        value: '/subscriptions/{{connectivity_subscription_id}}/resourceGroups/{{resource_group_dns_name_prefix||rg-alz-dns}}-${parLocations[0]}/providers/Microsoft.Network/privateDnsZones/privatelink.services.ai.azure.com'
+      }
+      // Azure API Management private DNS zone
+      azureApiManagementPrivateDnsZoneId: {
+        value: '/subscriptions/{{connectivity_subscription_id}}/resourceGroups/{{resource_group_dns_name_prefix||rg-alz-dns}}-${parLocations[0]}/providers/Microsoft.Network/privateDnsZones/privatelink.azure-api.net'
+      }
       // Azure App Service private DNS zone
       azureAppPrivateDnsZoneId: {
         value: '/subscriptions/{{connectivity_subscription_id}}/resourceGroups/{{resource_group_dns_name_prefix||rg-alz-dns}}-${parLocations[0]}/providers/Microsoft.Network/privateDnsZones/privatelink.azurewebsites.net'
@@ -79,6 +87,10 @@ param parPolicyAssignmentParameterOverrides = {
       azureBotServicePrivateDnsZoneId: {
         value: '/subscriptions/{{connectivity_subscription_id}}/resourceGroups/{{resource_group_dns_name_prefix||rg-alz-dns}}-${parLocations[0]}/providers/Microsoft.Network/privateDnsZones/privatelink.directline.botframework.com'
       }
+      // Azure Bot Service (Token) private DNS zone
+      azureBotServiceTokenPrivateDnsZoneId: {
+        value: '/subscriptions/{{connectivity_subscription_id}}/resourceGroups/{{resource_group_dns_name_prefix||rg-alz-dns}}-${parLocations[0]}/providers/Microsoft.Network/privateDnsZones/privatelink.token.botframework.com'
+      }
       // Azure Cognitive Search private DNS zone
       azureCognitiveSearchPrivateDnsZoneId: {
         value: '/subscriptions/{{connectivity_subscription_id}}/resourceGroups/{{resource_group_dns_name_prefix||rg-alz-dns}}-${parLocations[0]}/providers/Microsoft.Network/privateDnsZones/privatelink.search.windows.net'
@@ -99,6 +111,10 @@ param parPolicyAssignmentParameterOverrides = {
       azureCosmosMongoPrivateDnsZoneId: {
         value: '/subscriptions/{{connectivity_subscription_id}}/resourceGroups/{{resource_group_dns_name_prefix||rg-alz-dns}}-${parLocations[0]}/providers/Microsoft.Network/privateDnsZones/privatelink.mongo.cosmos.azure.com'
       }
+      // Azure Cosmos DB for PostgreSQL private DNS zone
+      azureCosmosPostgreSQLPrivateDnsZoneId: {
+        value: '/subscriptions/{{connectivity_subscription_id}}/resourceGroups/{{resource_group_dns_name_prefix||rg-alz-dns}}-${parLocations[0]}/providers/Microsoft.Network/privateDnsZones/privatelink.postgres.cosmos.azure.com'
+      }
       // Azure Cosmos DB SQL API private DNS zone
       azureCosmosSQLPrivateDnsZoneId: {
         value: '/subscriptions/{{connectivity_subscription_id}}/resourceGroups/{{resource_group_dns_name_prefix||rg-alz-dns}}-${parLocations[0]}/providers/Microsoft.Network/privateDnsZones/privatelink.documents.azure.com'
@@ -118,6 +134,10 @@ param parPolicyAssignmentParameterOverrides = {
       // Azure Databricks private DNS zone
       azureDatabricksPrivateDnsZoneId: {
         value: '/subscriptions/{{connectivity_subscription_id}}/resourceGroups/{{resource_group_dns_name_prefix||rg-alz-dns}}-${parLocations[0]}/providers/Microsoft.Network/privateDnsZones/privatelink.azuredatabricks.net'
+      }
+      // Azure Digital Twins private DNS zone
+      azureDigitalTwinsPrivateDnsZoneId: {
+        value: '/subscriptions/{{connectivity_subscription_id}}/resourceGroups/{{resource_group_dns_name_prefix||rg-alz-dns}}-${parLocations[0]}/providers/Microsoft.Network/privateDnsZones/privatelink.digitaltwins.azure.net'
       }
       // Azure Disk Access private DNS zone
       azureDiskAccessPrivateDnsZoneId: {
@@ -142,6 +162,14 @@ param parPolicyAssignmentParameterOverrides = {
       // Azure HDInsight private DNS zone
       azureHDInsightPrivateDnsZoneId: {
         value: '/subscriptions/{{connectivity_subscription_id}}/resourceGroups/{{resource_group_dns_name_prefix||rg-alz-dns}}-${parLocations[0]}/providers/Microsoft.Network/privateDnsZones/privatelink.azurehdinsight.net'
+      }
+      // Azure Health Data Services (DICOM) private DNS zone
+      azureHealthDataServicesDicomPrivateDnsZoneId: {
+        value: '/subscriptions/{{connectivity_subscription_id}}/resourceGroups/{{resource_group_dns_name_prefix||rg-alz-dns}}-${parLocations[0]}/providers/Microsoft.Network/privateDnsZones/privatelink.dicom.azurehealthcareapis.com'
+      }
+      // Azure Health Data Services private DNS zone
+      azureHealthDataServicesPrivateDnsZoneId: {
+        value: '/subscriptions/{{connectivity_subscription_id}}/resourceGroups/{{resource_group_dns_name_prefix||rg-alz-dns}}-${parLocations[0]}/providers/Microsoft.Network/privateDnsZones/privatelink.azurehealthcareapis.com'
       }
       // Azure IoT Central private DNS zone
       azureIotCentralPrivateDnsZoneId: {
@@ -174,6 +202,14 @@ param parPolicyAssignmentParameterOverrides = {
       // Azure Managed Grafana workspace private DNS zone
       azureManagedGrafanaWorkspacePrivateDnsZoneId: {
         value: '/subscriptions/{{connectivity_subscription_id}}/resourceGroups/{{resource_group_dns_name_prefix||rg-alz-dns}}-${parLocations[0]}/providers/Microsoft.Network/privateDnsZones/privatelink.grafana.azure.com'
+      }
+      // Azure Key Vault Managed HSM private DNS zone
+      azureManagedHSMPrivateDnsZoneId: {
+        value: '/subscriptions/{{connectivity_subscription_id}}/resourceGroups/{{resource_group_dns_name_prefix||rg-alz-dns}}-${parLocations[0]}/providers/Microsoft.Network/privateDnsZones/privatelink.managedhsm.azure.net'
+      }
+      // Azure Managed Redis private DNS zone
+      azureManagedRedisPrivateDnsZoneId: {
+        value: '/subscriptions/{{connectivity_subscription_id}}/resourceGroups/{{resource_group_dns_name_prefix||rg-alz-dns}}-${parLocations[0]}/providers/Microsoft.Network/privateDnsZones/privatelink.redis.azure.net'
       }
       // Azure Media Services key private DNS zone
       azureMediaServicesKeyPrivateDnsZoneId: {
@@ -211,6 +247,39 @@ param parPolicyAssignmentParameterOverrides = {
       azureMonitorPrivateDnsZoneId5: {
         value: '/subscriptions/{{connectivity_subscription_id}}/resourceGroups/{{resource_group_dns_name_prefix||rg-alz-dns}}-${parLocations[0]}/providers/Microsoft.Network/privateDnsZones/privatelink.blob.core.windows.net'
       }
+      // Azure Database for MySQL flexible server private DNS zone
+      azureMySQLPrivateDnsZoneId: {
+        value: '/subscriptions/{{connectivity_subscription_id}}/resourceGroups/{{resource_group_dns_name_prefix||rg-alz-dns}}-${parLocations[0]}/providers/Microsoft.Network/privateDnsZones/privatelink.mysql.database.azure.com'
+      }
+      // Azure OpenAI private DNS zone
+      azureOpenAIPrivateDnsZoneId: {
+        value: '/subscriptions/{{connectivity_subscription_id}}/resourceGroups/{{resource_group_dns_name_prefix||rg-alz-dns}}-${parLocations[0]}/providers/Microsoft.Network/privateDnsZones/privatelink.openai.azure.com'
+      }
+      // Azure Database for PostgreSQL flexible server private DNS zone
+      azurePostgreSQLPrivateDnsZoneId: {
+        value: '/subscriptions/{{connectivity_subscription_id}}/resourceGroups/{{resource_group_dns_name_prefix||rg-alz-dns}}-${parLocations[0]}/providers/Microsoft.Network/privateDnsZones/privatelink.postgres.database.azure.com'
+      }
+      // Power BI (Analysis Services) private DNS zone
+      azurePowerBIAnalysisPrivateDnsZoneId: {
+        value: '/subscriptions/{{connectivity_subscription_id}}/resourceGroups/{{resource_group_dns_name_prefix||rg-alz-dns}}-${parLocations[0]}/providers/Microsoft.Network/privateDnsZones/privatelink.analysis.windows.net'
+      }
+      // Power BI (dedicated capacity) private DNS zone
+      azurePowerBIDedicatedPrivateDnsZoneId: {
+        value: '/subscriptions/{{connectivity_subscription_id}}/resourceGroups/{{resource_group_dns_name_prefix||rg-alz-dns}}-${parLocations[0]}/providers/Microsoft.Network/privateDnsZones/privatelink.pbidedicated.windows.net'
+      }
+      // Power BI (Power Query) private DNS zone. Optional: keep '' unless you create
+      // privatelink.prod.powerquery.microsoft.com; the hub does not create it by default.
+      azurePowerBIPowerQueryPrivateDnsZoneId: {
+        value: ''
+      }
+      // Microsoft Purview (account) private DNS zone
+      azurePurviewAccountPrivateDnsZoneId: {
+        value: '/subscriptions/{{connectivity_subscription_id}}/resourceGroups/{{resource_group_dns_name_prefix||rg-alz-dns}}-${parLocations[0]}/providers/Microsoft.Network/privateDnsZones/privatelink.purview.azure.com'
+      }
+      // Microsoft Purview (portal) private DNS zone
+      azurePurviewPortalPrivateDnsZoneId: {
+        value: '/subscriptions/{{connectivity_subscription_id}}/resourceGroups/{{resource_group_dns_name_prefix||rg-alz-dns}}-${parLocations[0]}/providers/Microsoft.Network/privateDnsZones/privatelink.purviewstudio.azure.com'
+      }
       // Azure Redis Cache private DNS zone
       azureRedisCachePrivateDnsZoneId: {
         value: '/subscriptions/{{connectivity_subscription_id}}/resourceGroups/{{resource_group_dns_name_prefix||rg-alz-dns}}-${parLocations[0]}/providers/Microsoft.Network/privateDnsZones/privatelink.redis.cache.windows.net'
@@ -234,6 +303,10 @@ param parPolicyAssignmentParameterOverrides = {
       // Azure Site Recovery queue private DNS zone
       azureSiteRecoveryQueuePrivateDnsZoneId: {
         value: '/subscriptions/{{connectivity_subscription_id}}/resourceGroups/{{resource_group_dns_name_prefix||rg-alz-dns}}-${parLocations[0]}/providers/Microsoft.Network/privateDnsZones/privatelink.queue.core.windows.net'
+      }
+      // Azure SQL Database private DNS zone
+      azureSqlServerPrivateDnsZoneId: {
+        value: '/subscriptions/{{connectivity_subscription_id}}/resourceGroups/{{resource_group_dns_name_prefix||rg-alz-dns}}-${parLocations[0]}/providers/Microsoft.Network/privateDnsZones/privatelink.database.windows.net'
       }
       // Azure Storage Blob private DNS zone
       azureStorageBlobPrivateDnsZoneId: {
