@@ -18,7 +18,7 @@ param parLocations array = [
 @sys.description('Set Parameter to true to Opt-out of deployment telemetry.')
 param parEnableTelemetry bool = true
 
-@description('Optional. Policy assignment parameter overrides. Specify only the policy parameter values you want to change (logAnalytics, backup exclusions, etc.). Role definitions are hardcoded variables and cannot be overridden.')
+@description('Optional. Policy assignment parameter overrides. Specify only the policy parameter values you want to change (logAnalytics, backup exclusions, etc.). Role definitions are hardcoded variables and cannot be overridden. Set enforcementMode to Default or DoNotEnforce to change the enforcement mode; assignments listed in managementGroupDoNotEnforcePolicyAssignments are always deployed as DoNotEnforce.')
 param parPolicyAssignmentParameterOverrides object = {}
 
 var builtInRoleDefinitionIds = {
@@ -64,7 +64,6 @@ var alzPolicyAssignmentsJson = [
   loadJsonContent('../../lib/alz/landingzones/Deploy-VMSS-Monitoring.alz_policy_assignment.json')
   loadJsonContent('../../lib/alz/landingzones/Enable-AUM-CheckUpdates.alz_policy_assignment.json')
   loadJsonContent('../../lib/alz/landingzones/Enable-DDoS-VNET.alz_policy_assignment.json')
-  loadJsonContent('../../lib/alz/landingzones/Enforce-AKS-HTTPS.alz_policy_assignment.json')
   loadJsonContent('../../lib/alz/landingzones/Enforce-ASR.alz_policy_assignment.json')
   loadJsonContent('../../lib/alz/landingzones/Enforce-Encrypt-CMK0.alz_policy_assignment.json')
   loadJsonContent('../../lib/alz/landingzones/Enforce-GR-APIM0.alz_policy_assignment.json')
@@ -199,6 +198,7 @@ var alzPolicyAssignmentRoleDefinitions = {
 
 var managementGroupFinalName = landingZonesConfig.?managementGroupName ?? 'landingzones'
 var intRootManagementGroupFinalName = landingZonesConfig.?managementGroupIntermediateRootName ?? 'alz'
+var libraryRootManagementGroupName = landingZonesConfig.?managementGroupLibraryRootName ?? 'alz'
 
 var alzPolicyAssignmentsWithOverrides = [
   for policyAssignment in alzPolicyAssignmentsJson: union(
@@ -224,6 +224,11 @@ var alzPolicyAssignmentsWithOverrides = [
                   )
                 }
               : {},
+            contains(parPolicyAssignmentParameterOverrides[policyAssignment.name], 'enforcementMode')
+              ? {
+                  enforcementMode: parPolicyAssignmentParameterOverrides[policyAssignment.name].enforcementMode
+                }
+              : {},
             contains(
                 parPolicyAssignmentParameterOverrides[policyAssignment.name],
                 'additionalSubscriptionIDsToAssignRbacTo'
@@ -244,7 +249,7 @@ var alzPolicyAssignmentsWithOverrides = [
                   '/providers/Microsoft.Management/managementGroups/${managementGroupFinalName}/',
                   '/providers/Microsoft.Management/managementGroups/${intRootManagementGroupFinalName}/'
                 ),
-                '/providers/Microsoft.Management/managementGroups/alz/',
+                '/providers/Microsoft.Management/managementGroups/${libraryRootManagementGroupName}/',
                 '/providers/Microsoft.Management/managementGroups/${intRootManagementGroupFinalName}/'
               )
             }
@@ -270,7 +275,7 @@ var alzPolicyAssignmentsWithOverrides = [
                   '/providers/Microsoft.Management/managementGroups/${managementGroupFinalName}/',
                   '/providers/Microsoft.Management/managementGroups/${intRootManagementGroupFinalName}/'
                 ),
-                '/providers/Microsoft.Management/managementGroups/alz/',
+                '/providers/Microsoft.Management/managementGroups/${libraryRootManagementGroupName}/',
                 '/providers/Microsoft.Management/managementGroups/${intRootManagementGroupFinalName}/'
               )
             }

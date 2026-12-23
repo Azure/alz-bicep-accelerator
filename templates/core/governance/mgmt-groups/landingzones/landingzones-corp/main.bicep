@@ -18,7 +18,7 @@ param parLocations array = [
 @sys.description('Set Parameter to true to Opt-out of deployment telemetry.')
 param parEnableTelemetry bool = true
 
-@description('Optional. Policy assignment parameter overrides. Specify only the policy parameter values you want to override (private DNS zones, etc.). Role definitions are hardcoded variables and cannot be overridden.')
+@description('Optional. Policy assignment parameter overrides. Specify only the policy parameter values you want to override (private DNS zones, etc.). Role definitions are hardcoded variables and cannot be overridden. Set enforcementMode to Default or DoNotEnforce to change the enforcement mode; assignments listed in managementGroupDoNotEnforcePolicyAssignments are always deployed as DoNotEnforce.')
 param parPolicyAssignmentParameterOverrides object = {}
 
 // Built-in Azure RBAC role definition IDs
@@ -48,6 +48,7 @@ var alzPolicyAssignmentRoleDefinitions = {
 
 var managementGroupFinalName = landingZonesCorpConfig.?managementGroupName ?? 'corp'
 var intRootManagementGroupFinalName = landingZonesCorpConfig.?managementGroupIntermediateRootName ?? 'alz'
+var libraryRootManagementGroupName = landingZonesCorpConfig.?managementGroupLibraryRootName ?? 'alz'
 
 // Deploy-Private-DNS-Zones zone IDs that are still ALZ Library placeholders (subscription
 // 00000000-0000-0000-0000-000000000000) because no override sets them, for example after a Library update adds zone
@@ -95,6 +96,11 @@ var alzPolicyAssignmentsWithOverrides = [
                   )
                 }
               : {},
+            contains(parPolicyAssignmentParameterOverrides[policyAssignment.name], 'enforcementMode')
+              ? {
+                  enforcementMode: parPolicyAssignmentParameterOverrides[policyAssignment.name].enforcementMode
+                }
+              : {},
             contains(alzPolicyAssignmentRoleDefinitions, policyAssignment.name)
               ? {
                   roleDefinitionIds: alzPolicyAssignmentRoleDefinitions[policyAssignment.name]
@@ -115,7 +121,7 @@ var alzPolicyAssignmentsWithOverrides = [
                   '/providers/Microsoft.Management/managementGroups/${managementGroupFinalName}/',
                   '/providers/Microsoft.Management/managementGroups/${intRootManagementGroupFinalName}/'
                 ),
-                '/providers/Microsoft.Management/managementGroups/alz/',
+                '/providers/Microsoft.Management/managementGroups/${libraryRootManagementGroupName}/',
                 '/providers/Microsoft.Management/managementGroups/${intRootManagementGroupFinalName}/'
               )
             }
@@ -140,7 +146,7 @@ var alzPolicyAssignmentsWithOverrides = [
                   '/providers/Microsoft.Management/managementGroups/${managementGroupFinalName}/',
                   '/providers/Microsoft.Management/managementGroups/${intRootManagementGroupFinalName}/'
                 ),
-                '/providers/Microsoft.Management/managementGroups/alz/',
+                '/providers/Microsoft.Management/managementGroups/${libraryRootManagementGroupName}/',
                 '/providers/Microsoft.Management/managementGroups/${intRootManagementGroupFinalName}/'
               )
             }

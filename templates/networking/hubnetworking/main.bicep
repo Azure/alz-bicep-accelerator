@@ -670,7 +670,7 @@ module resExpressRouteGateway 'br/public:avm/res/network/virtual-network-gateway
 // =====================
 // DNS
 // =====================
-module resPrivateDnsZones 'br/public:avm/ptn/network/private-link-private-dns-zones:0.7.2' = [
+module resPrivateDnsZones 'br/public:avm/ptn/network/private-link-private-dns-zones:0.7.4' = [
   for (hub, i) in hubNetworks: if (hub.privateDnsSettings.deployPrivateDnsZones) {
     name: 'privateDnsZone-${hub.name}-${uniqueString(parDnsResourceGroupNamePrefix,hub.location)}'
     scope: resourceGroup(dnsResourceGroupNames[i])

@@ -18,7 +18,7 @@ param parLocations array = [
 @sys.description('Set Parameter to true to Opt-out of deployment telemetry.')
 param parEnableTelemetry bool = true
 
-@description('Optional. Policy assignment overrides. Specify the policy parameter values, location, or scope you want to change (logAnalytics, emailSecurityContact, etc.). Role definitions are hardcoded variables and cannot be overridden.')
+@description('Optional. Policy assignment overrides. Specify the policy parameter values, location, or scope you want to change (logAnalytics, emailSecurityContact, etc.). Role definitions are hardcoded variables and cannot be overridden. Set enforcementMode to Default or DoNotEnforce to change the enforcement mode; assignments listed in managementGroupDoNotEnforcePolicyAssignments are always deployed as DoNotEnforce.')
 param parPolicyAssignmentParameterOverrides object = {}
 
 var builtInRoleDefinitionIds = {
@@ -174,6 +174,8 @@ var alzPolicyDefsJson = [
   loadJsonContent('../../lib/alz/Deploy-LogicApp-TLS.alz_policy_definition.json')
   loadJsonContent('../../lib/alz/Deploy-MySQL-sslEnforcement.alz_policy_definition.json')
   loadJsonContent('../../lib/alz/Deploy-PostgreSQL-sslEnforcement.alz_policy_definition.json')
+  loadJsonContent('../../lib/alz/Deploy-Private-DNS-CognitiveServices.alz_policy_definition.json')
+  loadJsonContent('../../lib/alz/Deploy-Private-DNS-Generic-MultiZone.alz_policy_definition.json')
   loadJsonContent('../../lib/alz/Deploy-Private-DNS-Generic.alz_policy_definition.json')
   loadJsonContent('../../lib/alz/Deploy-Sql-AuditingSettings.alz_policy_definition.json')
   loadJsonContent('../../lib/alz/Deploy-SQL-minTLS.alz_policy_definition.json')
@@ -276,6 +278,7 @@ var alzPolicyAssignmentRoleDefinitions = {
   'Deploy-SvcHealth-BuiltIn': [builtInRoleDefinitionIds.monitoringPolicyContributor]
 }
 var managementGroupFinalName = intRootConfig.?managementGroupName ?? 'alz'
+var libraryRootManagementGroupName = intRootConfig.?managementGroupLibraryRootName ?? 'alz'
 
 var alzPolicyAssignmentsWithOverrides = [
   for policyAssignment in alzPolicyAssignmentsJson: union(
@@ -301,6 +304,11 @@ var alzPolicyAssignmentsWithOverrides = [
                   )
                 }
               : {},
+            contains(parPolicyAssignmentParameterOverrides[policyAssignment.name], 'enforcementMode')
+              ? {
+                  enforcementMode: parPolicyAssignmentParameterOverrides[policyAssignment.name].enforcementMode
+                }
+              : {},
             contains(
                 parPolicyAssignmentParameterOverrides[policyAssignment.name],
                 'additionalSubscriptionIDsToAssignRbacTo'
@@ -317,7 +325,7 @@ var alzPolicyAssignmentsWithOverrides = [
             {
               policyDefinitionId: replace(
                 policyAssignment.properties.policyDefinitionId,
-                '/providers/Microsoft.Management/managementGroups/alz/',
+                '/providers/Microsoft.Management/managementGroups/${libraryRootManagementGroupName}/',
                 '/providers/Microsoft.Management/managementGroups/${managementGroupFinalName}/'
               )
             }
@@ -339,7 +347,7 @@ var alzPolicyAssignmentsWithOverrides = [
             {
               policyDefinitionId: replace(
                 policyAssignment.properties.policyDefinitionId,
-                '/providers/Microsoft.Management/managementGroups/alz/',
+                '/providers/Microsoft.Management/managementGroups/${libraryRootManagementGroupName}/',
                 '/providers/Microsoft.Management/managementGroups/${managementGroupFinalName}/'
               )
             }

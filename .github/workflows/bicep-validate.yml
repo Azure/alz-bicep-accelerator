@@ -9,6 +9,8 @@ on:
       - 'templates/**'
       - 'examples/slz/templates/**'
       - '.github/workflows/bicep-validate.yml'
+      - 'tests/Validate-LibraryScope.ps1'
+      - 'tests/library-scope/**/*.bicepparam'
   workflow_dispatch:
 
 permissions:
@@ -63,3 +65,7 @@ jobs:
         shell: pwsh
         # landingzones-confidential_corp does not set the Deploy-Private-DNS-Zones zone IDs yet.
         run: ./examples/slz/templates/core/governance/tooling/Test-AlzLibraryPlaceholderOverrides.ps1 -ExcludeModule 'landingzones/landingzones-confidential_corp'
+
+      - name: Validate Governance Library Scope Wiring
+        shell: pwsh
+        run: ./tests/Validate-LibraryScope.ps1

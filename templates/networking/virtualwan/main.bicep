@@ -379,7 +379,7 @@ module resSidecarVirtualNetwork 'br/public:avm/res/network/virtual-network:0.7.2
 //=====================
 // DNS
 //=====================
-module resPrivateDNSZones 'br/public:avm/ptn/network/private-link-private-dns-zones:0.7.2' = [
+module resPrivateDNSZones 'br/public:avm/ptn/network/private-link-private-dns-zones:0.7.4' = [
   for (vwanHub, i) in (vwanHubs ?? []): if (vwanHub.dnsSettings.deployPrivateDnsZones) {
     name: 'privateDnsZone-${vwanHub.hubName}-${uniqueString(parDnsResourceGroupNamePrefix,vwanHub.location)}'
     scope:resourceGroup(dnsResourceGroupNames[i])
