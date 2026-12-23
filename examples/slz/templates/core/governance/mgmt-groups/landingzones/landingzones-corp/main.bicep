@@ -56,8 +56,31 @@ var alzPolicyAssignmentRoleDefinitions = {
 var managementGroupFinalName = landingZonesCorpConfig.?managementGroupName ?? 'corp'
 var intRootManagementGroupFinalName = landingZonesCorpConfig.?managementGroupIntermediateRootName ?? 'alz'
 
+// Deploy-Private-DNS-Zones zone IDs that are still ALZ Library placeholders (subscription
+// 00000000-0000-0000-0000-000000000000) because no override sets them, for example after a Library update adds zone
+// parameters, are deployed as ''. For the zone parameters added in Deploy-Private-DNS-Zones 2.6.0, the initiative then
+// skips the zone, or disables the reference if all its zones are empty, instead of failing remediation with an invalid
+// zone ID. tooling/Test-AlzLibraryPlaceholderOverrides.ps1 lists these parameters.
+var alzLibraryPlaceholderSubscriptionPrefix = '/subscriptions/00000000-0000-0000-0000-000000000000/'
+
+var alzPolicyAssignmentsWithoutPlaceholderZoneIds = [
+  for policyAssignment in alzPolicyAssignmentsJson: policyAssignment.name == 'Deploy-Private-DNS-Zones'
+    ? union(policyAssignment, {
+        properties: {
+          parameters: toObject(
+            items(policyAssignment.properties.?parameters ?? {}),
+            parameter => parameter.key,
+            parameter =>
+              startsWith(string(parameter.value.?value ?? ''), alzLibraryPlaceholderSubscriptionPrefix)
+                ? { value: '' }
+                : parameter.value
+          )
+        }
+      })
+    : policyAssignment
+]
 var alzPolicyAssignmentsWithOverrides = [
-  for policyAssignment in alzPolicyAssignmentsJson: union(
+  for policyAssignment in alzPolicyAssignmentsWithoutPlaceholderZoneIds: union(
     policyAssignment,
     contains(parPolicyAssignmentParameterOverrides, policyAssignment.name)
       ? {

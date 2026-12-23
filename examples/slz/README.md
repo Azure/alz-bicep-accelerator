@@ -104,3 +104,9 @@ Verify that:
 - generated content exists under `templates/core/governance/lib/alz` and not `lib/slz`;
 - generated policy files no longer reference the `slz` management group ID; and
 - Bicep modules reference all required generated policy, policy set, assignment, and role definition files.
+
+A newer Library can add policy assignment parameters with placeholder values (subscription `00000000-0000-0000-0000-000000000000`), such as private DNS zone IDs. List the ones that no `parPolicyAssignmentParameterOverrides` entry sets, then set them in the module's `main.bicepparam`:
+
+```powershell
+./templates/core/governance/tooling/Test-AlzLibraryPlaceholderOverrides.ps1
+```
