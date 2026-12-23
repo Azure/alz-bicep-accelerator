@@ -12,6 +12,62 @@ This repository provides the starter modules for the Azure Landing Zones IaC Bic
 
 Please head over to [aka.ms/alz/acc](https://aka.ms/alz/acc) for detailed features and usage instructions.
 
+## Custom Governance Libraries
+
+Use ALZ Library archetype overrides and an architecture definition to select
+policy assets without editing generated JSON files. Keep those source files in
+your own library and configure its dependency in
+`templates/core/governance/tooling/alz_library_metadata.json`.
+
+When generating Bicep assets, use an architecture name that matches the root
+management group ID in that architecture. The current `alzlibtool`
+`--for-alz-bicep` transformation uses the architecture name to find custom policy
+definition scopes and emit `{customPolicyDefinitionScopeId}` placeholders in
+policy set definitions. Changing only the output folder name does not change
+that matching behavior. This is a generator constraint, not a requirement that
+the deployed intermediate root use the same name.
+
+For example, from `templates/core/governance/tooling`, with a custom architecture
+and its root management group both named `isv_alz`:
+
+```powershell
+alzlibtool generate architecture . isv_alz --for-alz-bicep -o ../lib
+./Update-AlzLibraryReferences.ps1 -AlzLibraryRoot ../lib/isv_alz -WhatIf
+```
+
+Review the preview, then rerun the references script without `-WhatIf`. Verify
+that custom policy references inside generated initiatives contain the expected
+placeholder and that Bicep references point to the intended generated library.
+Do not manually replace policy IDs throughout the generated JSON as an upgrade
+strategy. See the [generator implementation](https://github.com/Azure/alzlib/blob/main/cmd/alzlibtool/command/generate/architecture.go)
+and [ALZ Library archetype override guidance](https://azure.github.io/Azure-Landing-Zones-Library/assets/archetype-overrides/).
+
+Set `managementGroupLibraryRootName` in each management group's configuration
+to the source root used in the generated policy assignment IDs. It defaults to
+`alz`, so existing deployments using the standard library need no change. Keep
+the deployment's intermediate-root name separate. For example, an int-root
+configuration targeting `contoso` can include:
+
+```bicep
+param intRootConfig = {
+	createOrUpdateManagementGroup: true
+	managementGroupName: 'contoso'
+	managementGroupLibraryRootName: 'isv_alz'
+}
+```
+
+In child configurations, set `managementGroupLibraryRootName: 'isv_alz'` and
+`managementGroupIntermediateRootName: 'contoso'`, and retain the correct child
+name and parent for your hierarchy. Both policy assignment override paths use
+the configured source scope. Built-in policy IDs are not rewritten.
+
+Archetype overrides do not generate or remove Bicep management-group templates
+or deployment pipeline stages. Align those separately with the custom
+architecture. Before deployment, run `./tests/Validate-LibraryScope.ps1`, compile
+the parameter files, and review the complete deployment What-If, including
+policy removals and any deployment-stack cleanup. Compilation and local wiring
+checks do not establish deployment acceptance.
+
 ## Contributing
 
 This project welcomes contributions and suggestions.  Most contributions require you to agree to a

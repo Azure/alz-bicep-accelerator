@@ -44,6 +44,7 @@ var alzPolicyAssignmentsJson = [
 
 var managementGroupFinalName = landingZonesLocalConfig.?managementGroupName ?? 'local'
 var intRootManagementGroupFinalName = landingZonesLocalConfig.?managementGroupIntermediateRootName ?? 'alz'
+var libraryRootManagementGroupName = landingZonesLocalConfig.?managementGroupLibraryRootName ?? 'alz'
 
 var alzPolicyAssignmentsWithOverrides = [
   for policyAssignment in alzPolicyAssignmentsJson: union(
@@ -84,7 +85,7 @@ var alzPolicyAssignmentsWithOverrides = [
                   '/providers/Microsoft.Management/managementGroups/${managementGroupFinalName}/',
                   '/providers/Microsoft.Management/managementGroups/${intRootManagementGroupFinalName}/'
                 ),
-                '/providers/Microsoft.Management/managementGroups/alz/',
+                '/providers/Microsoft.Management/managementGroups/${libraryRootManagementGroupName}/',
                 '/providers/Microsoft.Management/managementGroups/${intRootManagementGroupFinalName}/'
               )
             }
@@ -105,7 +106,7 @@ var alzPolicyAssignmentsWithOverrides = [
                   '/providers/Microsoft.Management/managementGroups/${managementGroupFinalName}/',
                   '/providers/Microsoft.Management/managementGroups/${intRootManagementGroupFinalName}/'
                 ),
-                '/providers/Microsoft.Management/managementGroups/alz/',
+                '/providers/Microsoft.Management/managementGroups/${libraryRootManagementGroupName}/',
                 '/providers/Microsoft.Management/managementGroups/${intRootManagementGroupFinalName}/'
               )
             }
