@@ -624,11 +624,11 @@ module resVpnGateway 'br/public:avm/res/network/virtual-network-gateway:0.10.1' 
         ? hub.?vpnGatewaySettings.?domainNameLabel
         : (hub.?vpnGatewaySettings.?vpnMode == 'activeActiveBgp' || hub.?vpnGatewaySettings.?vpnMode == 'activeActiveNoBgp')
             ? [
-                'vgw-alz-${hub.location}-${uniqueString(subscription().subscriptionId, parHubNetworkingResourceGroupNamePrefix, hub.name, hub.location, 'vpn', 'pip1')}'
-                'vgw-alz-${hub.location}-${uniqueString(subscription().subscriptionId, parHubNetworkingResourceGroupNamePrefix, hub.name, hub.location, 'vpn', 'pip2')}'
+                'vgw-alz-${toLower(hub.location)}-${uniqueString(subscription().subscriptionId, parHubNetworkingResourceGroupNamePrefix, hub.name, hub.location, 'vpn', 'pip1')}'
+                'vgw-alz-${toLower(hub.location)}-${uniqueString(subscription().subscriptionId, parHubNetworkingResourceGroupNamePrefix, hub.name, hub.location, 'vpn', 'pip2')}'
               ]
             : [
-                'vgw-alz-${hub.location}-${uniqueString(parHubNetworkingResourceGroupNamePrefix, hub.name, hub.location, 'vpn')}'
+                'vgw-alz-${toLower(hub.location)}-${uniqueString(parHubNetworkingResourceGroupNamePrefix, hub.name, hub.location, 'vpn')}'
               ]
       publicIpAvailabilityZones: hub.?vpnGatewaySettings.?skuName != 'Basic'
         ? hub.?vpnGatewaySettings.?publicIpZones ?? publicIpRecommendedZones[i]
